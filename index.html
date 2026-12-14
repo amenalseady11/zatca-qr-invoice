@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>فاتورة ضريبية مبسطة مع رمز QR حسب هيئة الزكاة | ZATCA QR invoice generator</title>
+  <meta name="description" content="أنشئ فاتورة ضريبية مبسطة مع رمز QR المتوافق مع متطلبات هيئة الزكاة والضريبة والجمارك (فاتورة)، واقرأ رمز QR لأي فاتورة وتحقق منه. Free ZATCA e-invoice QR code generator and reader.">
+  <meta property="og:title" content="فاتورة ضريبية مع رمز QR | ZATCA QR Invoice">
+  <meta property="og:description" content="أنشئ رمز QR للفاتورة الإلكترونية واقرأه وتحقق منه، مجاناً وفي متصفحك.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧾</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span>🧾</span> <span data-i18n="appName"></span></div>
+    <button id="uiLangBtn" type="button"></button>
+  </header>
+
+  <main class="wrap">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" class="tab active" data-tab="create" data-i18n="tabCreate"></button>
+      <button type="button" role="tab" class="tab" data-tab="read" data-i18n="tabRead"></button>
+    </nav>
+
+    <!-- Create -->
+    <div id="panel-create" class="panel-stack">
+      <section class="card no-print">
+        <h2 class="h2" data-i18n="seller"></h2>
+        <div class="grid">
+          <label><span data-i18n="sellerName"></span><input id="sellerName" type="text" autocomplete="organization"></label>
+          <label><span data-i18n="vatNumber"></span><input id="vatNumber" type="text" inputmode="numeric" class="ltr" maxlength="15" placeholder="3XXXXXXXXXXXXX3"></label>
+          <label><span data-i18n="crNumber"></span><input id="crNumber" type="text" inputmode="numeric" class="ltr"></label>
+          <label><span data-i18n="address"></span><input id="address" type="text"></label>
+        </div>
+        <h2 class="h2 mt" data-i18n="invoice"></h2>
+        <div class="grid">
+          <label><span data-i18n="invoiceNo"></span><input id="invoiceNo" type="text" class="ltr"></label>
+          <label><span data-i18n="issued"></span><input id="issued" type="datetime-local" step="1"></label>
+          <label><span data-i18n="buyer"></span><input id="buyer" type="text"></label>
+        </div>
+
+        <h2 class="h2 mt" data-i18n="items"></h2>
+        <div class="table-scroll">
+          <table class="data items">
+            <thead><tr><th data-i18n="colItem"></th><th data-i18n="colQty"></th><th data-i18n="colPrice"></th><th data-i18n="colDisc"></th><th></th></tr></thead>
+            <tbody id="itemRows"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button type="button" id="addLine" data-i18n="addLine"></button>
+          <label class="check"><input type="checkbox" id="inclusive"> <span data-i18n="inclusive"></span></label>
+        </div>
+        <p id="formErr" class="warn" hidden></p>
+      </section>
+
+      <!-- Printable invoice -->
+      <section class="card invoice" id="invoice" aria-live="polite">
+        <div class="inv-head">
+          <div>
+            <div class="inv-title">فاتورة ضريبية مبسطة</div>
+            <div class="inv-title-en">Simplified Tax Invoice</div>
+          </div>
+          <div id="qrBox" class="qr-box"></div>
+        </div>
+        <dl class="kv inv-meta" id="invMeta"></dl>
+        <div class="table-scroll">
+          <table class="data inv-lines" id="invLines"></table>
+        </div>
+        <dl class="kv inv-totals" id="invTotals"></dl>
+        <div class="inv-words" id="invWords"></div>
+      </section>
+
+      <section class="card no-print">
+        <div class="actions">
+          <button type="button" class="primary" id="printBtn" data-i18n="print"></button>
+          <button type="button" id="pngBtn" data-i18n="downloadQr"></button>
+          <button type="button" id="copyB64" data-i18n="copyB64"></button>
+        </div>
+        <details class="raw">
+          <summary data-i18n="rawTitle"></summary>
+          <textarea id="b64Out" class="mono" readonly></textarea>
+        </details>
+      </section>
+    </div>
+
+    <!-- Read -->
+    <section class="card" id="panel-read" hidden>
+      <label><span data-i18n="readLabel"></span>
+        <textarea id="b64In" class="mono" spellcheck="false" placeholder="AQxCb2JzIFJlY29yZHMCDzMxMDEyMjM5MzUwMDAwMwMUMjAyMi0wNC0yNVQxNTozMDowMFoEBzEwMDAuMDAFBjE1MC4wMA=="></textarea>
+      </label>
+      <div class="actions">
+        <button type="button" class="primary" id="readBtn" data-i18n="readBtn"></button>
+        <label class="file-btn"><input type="file" id="qrImage" accept="image/*" hidden><span data-i18n="readImage"></span></label>
+      </div>
+      <div id="readResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <p class="note no-print" data-i18n="note"></p>
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footer"></span> ·
+    <a href="https://github.com/amenalseady11/zatca-qr-invoice" target="_blank" rel="noopener">GitHub</a>
+  </footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="vendor/qrcode.js"></script>
+  <script src="vendor/tafqeet.js"></script>
+  <script src="zatca.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

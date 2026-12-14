@@ -1,0 +1,14 @@
+{
+  "name": "zatca-qr-invoice",
+  "version": "1.0.0",
+  "description": "Create and read ZATCA (Fatoora) e-invoice QR codes and simplified tax invoices for Saudi Arabia. Runs in the browser, no server.",
+  "main": "zatca.js",
+  "files": ["zatca.js"],
+  "scripts": { "test": "node --test" },
+  "keywords": ["zatca", "fatoora", "e-invoice", "qr-code", "tlv", "vat", "saudi", "ksa", "invoice", "فاتورة"],
+  "author": "Ameen Naji (https://github.com/amenalseady11)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/amenalseady11/zatca-qr-invoice.git" },
+  "homepage": "https://amenalseady11.github.io/zatca-qr-invoice/",
+  "engines": { "node": ">=16" }
+}
